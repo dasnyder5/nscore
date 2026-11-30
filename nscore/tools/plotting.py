@@ -39,6 +39,7 @@ def compare_success_and_get_cld(
     c: np.ndarray = np.arange(11)/10.,
     rng: Optional[np.random.Generator] = None,
     verbose: bool = True,
+    inference_mode: str = "ranking_no_ties",
 ) -> Dict[str, str]:
     """Compares multiple success arrays and returns their Compact Letter Display (CLD)
     representation based on pairwise tests with STEP.
@@ -64,6 +65,10 @@ def compare_success_and_get_cld(
         rng: Optional random number generator instance for shuffling. Only used if
             shuffle is True.
         verbose: Whether to print detailed output. Defaults to True.
+        inference_mode: inference_mode="ranking_no_ties" assumes exact ties in true means are absent.
+            "ranking" includes exact equality of true means in the guarantee.
+            AnyRank (https://arxiv.org/abs/2610.14603) assumes "ranking_no_ties" by default,
+            which we follow here.
     Returns:
         A dictionary mapping model names to their CLD letters.
     """
@@ -85,6 +90,7 @@ def compare_success_and_get_cld(
         alternative=Hypothesis.P0LessThanP1,
         alpha=individual_alpha,
         c=c,
+        inference_mode=inference_mode,
     )
     test.reset()
 
